@@ -1,0 +1,2621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a0a20">
+<meta name="description" content="A little pixel paradise apology for pukuuu.">
+<title>Meroo mutuuu — I'm sorry pukuuu ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Italianno&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#fff6f1;
+    --rose:#ffd1de;
+    --gold:#ffe4a3;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{
+    margin:0;width:100%;height:100%;overflow:hidden;
+    background:#120718;color:var(--ink);
+    font-family:"Cormorant Garamond",Georgia,serif;
+    user-select:none;
+  }
+  #stage{
+    position:fixed;inset:0;width:100%;height:100%;display:block;
+    image-rendering:pixelated;
+    image-rendering:crisp-edges;
+    z-index:1;
+  }
+  #textLayer{
+    position:fixed;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:4;
+  }
+  .vignette{
+    position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:
+      radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(18,4,22,.34) 82%,rgba(10,2,14,.72) 120%),
+      linear-gradient(180deg,rgba(12,3,16,.22),transparent 18%,transparent 82%,rgba(12,3,16,.38));
+  }
+  .grain{
+    position:fixed;inset:-40%;pointer-events:none;z-index:3;opacity:.07;mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+  }
+  #introOverlay{
+    position:fixed;inset:0;z-index:10;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:28px 22px;
+    background:radial-gradient(circle at 50% 46%,rgba(30,8,24,.18),rgba(15,4,18,.45));
+    transition:opacity .9s ease,visibility .9s ease;
+    cursor:pointer;
+  }
+  #introOverlay.hide{opacity:0;visibility:hidden;pointer-events:none}
+  .topTitle{
+    margin:0;
+    font-family:"Italianno","Corinthia",cursive;
+    font-weight:400;
+    font-size:clamp(34px,9.8vw,64px);
+    line-height:1.06;
+    letter-spacing:.01em;
+    color:#fff9f4;
+    text-shadow:0 2px 18px rgba(22,4,16,.95),0 0 28px rgba(255,182,208,.55),0 0 60px rgba(255,200,220,.25);
+  }
+  .topSub{
+    margin:14px 0 0;
+    font-family:"Corinthia","Italianno",cursive;
+    font-size:clamp(22px,5.7vw,34px);
+    line-height:1.22;
+    color:#ffe9f1;
+    text-shadow:0 2px 14px rgba(20,4,16,.95),0 0 20px rgba(255,190,215,.4);
+  }
+  .tapHint{
+    margin-top:34px;
+    font:400 10px/1.5 "Cormorant Garamond",serif;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:#ffe7c8;
+    opacity:.9;
+    text-shadow:0 1px 8px rgba(16,3,12,.95);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:.42;transform:translateY(0)}
+    50%{opacity:1;transform:translateY(-2px)}
+  }
+  #hint{
+    position:fixed;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));
+    z-index:6;text-align:center;
+    font:400 9px/1.4 "Cormorant Garamond",serif;
+    letter-spacing:.28em;text-transform:uppercase;
+    color:rgba(255,246,240,.86);
+    text-shadow:0 1px 8px rgba(10,2,16,.92);
+    pointer-events:none;opacity:0;transition:opacity .45s ease;
+  }
+  #status{
+    position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));
+    z-index:5;text-align:center;
+    font:400 8px/1.4 "Cormorant Garamond",serif;
+    letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(255,232,242,.55);pointer-events:none;
+    text-shadow:0 1px 6px rgba(10,2,16,.9);
+  }
+  #replayBtn{
+    position:fixed;right:14px;bottom:calc(44px + env(safe-area-inset-bottom));
+    z-index:12;display:none;
+    border:1px solid rgba(255,226,186,.6);border-radius:999px;
+    background:rgba(46,15,38,.72);color:#fff7ef;
+    padding:10px 15px;
+    font:400 9px/1 "Cormorant Garamond",serif;
+    letter-spacing:.22em;text-transform:uppercase;cursor:pointer;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    box-shadow:0 4px 18px rgba(10,2,12,.5);
+  }
+  #replayBtn.show{display:block}
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<canvas id="textLayer"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<div id="introOverlay" role="button" tabindex="0" aria-label="Open your pixel paradise">
+  <h1 class="topTitle">Meroo mutuuu I'm sorry pukuuu ❤️</h1>
+  <p class="topSub">here’s something that I made with my whole heart pukuu</p>
+  <div class="tapHint">tap anywhere to open</div>
+</div>
+
+<div id="hint"></div>
+<div id="status">made with love, pixel by pixel</div>
+<button id="replayBtn" type="button">↻ replay our garden</button>
+
+<audio id="song" src="sorrypuks.mp3" preload="auto" loop playsinline></audio>
+
+<script>
+(()=>{
+"use strict";
+
+/* =========================================================
+   ELEMENTS & BASIC SETUP
+========================================================= */
+const stage = document.getElementById("stage");
+const ctx = stage.getContext("2d", { alpha:false });
+
+const textCanvas = document.getElementById("textLayer");
+const tctx = textCanvas.getContext("2d");
+
+const introOverlay = document.getElementById("introOverlay");
+const hintEl = document.getElementById("hint");
+const statusEl = document.getElementById("status");
+const replayBtn = document.getElementById("replayBtn");
+const audio = document.getElementById("song");
+
+let vw = 0, vh = 0, dpr = 1;
+
+/* =========================================================
+   HELPERS
+========================================================= */
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+function lerp(a, b, t){ return a + (b - a) * t; }
+function easeInOut(t){
+  t = clamp(t, 0, 1);
+  return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+}
+function easeOutCubic(t){
+  t = clamp(t, 0, 1);
+  return 1 - Math.pow(1 - t, 3);
+}
+function makeCanvas(w, h){
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.imageSmoothingEnabled = false;
+  return { c, g };
+}
+function pointInPoly(x, y, poly){
+  let inside = false;
+  for(let i = 0, j = poly.length - 1; i < poly.length; j = i++){
+    const xi = poly[i][0], yi = poly[i][1];
+    const xj = poly[j][0], yj = poly[j][1];
+    const intersect = ((yi > y) !== (yj > y)) &&
+      (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi);
+    if(intersect) inside = !inside;
+  }
+  return inside;
+}
+function scalePoly(poly, k){
+  return poly.map(([x, y]) => [x * k, y * k]);
+}
+function isEmojiChar(ch){
+  try{
+    return /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2764}]/u.test(ch);
+  }catch(e){
+    return ch.indexOf("❤") !== -1;
+  }
+}
+
+/* =========================================================
+   PIXEL FLOWER SPRITES
+========================================================= */
+const FLOWER_PALETTES = [
+  { dark:"#b34a72", mid:"#e67f9f", light:"#ffb8cc", hi:"#ffe9f1", center:"#ffd36b" },
+  { dark:"#a83a5c", mid:"#de687f", light:"#f9a3ad", hi:"#ffd9d6", center:"#ffe08a" },
+  { dark:"#c27663", mid:"#efb096", light:"#ffdcc8", hi:"#fff8f0", center:"#f4bd56" },
+  { dark:"#704d91", mid:"#a982c8", light:"#d5b8ea", hi:"#f4e9fc", center:"#ffe37c" },
+  { dark:"#bf8b9c", mid:"#f0c9d3", light:"#fff0f3", hi:"#ffffff", center:"#f5bd3e" },
+  { dark:"#c6862c", mid:"#f1b84c", light:"#ffe17f", hi:"#fff5c4", center:"#b86b22" },
+  { dark:"#711d42", mid:"#b53563", light:"#e76d96", hi:"#ffb8cf", center:"#ffd98f" },
+  { dark:"#8b2b61", mid:"#c7528f", light:"#ef91bd", hi:"#ffd5ea", center:"#ffe69a" }
+];
+
+function buildFlowerSprite(pal, type){
+  const { c, g } = makeCanvas(32, 32);
+  const cx = 16, cy = 16;
+
+  if(type === 0){
+    for(let r = 14; r >= 1; r--){
+      const steps = Math.max(8, Math.round(r * 3.3));
+      for(let i = 0; i < steps; i++){
+        const a = (i / steps) * Math.PI * 2 + r * 0.62;
+        const rr = r + Math.sin(a * 4 + r) * 1.1;
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr;
+        let col = pal.mid;
+        if(r > 10) col = (i % 5 === 0) ? pal.light : pal.mid;
+        else if(r > 6) col = (i % 3 === 0) ? pal.light : ((i % 4 === 0) ? pal.dark : pal.mid);
+        else if(r > 3) col = (i % 3 === 0) ? pal.dark : pal.light;
+        else col = pal.hi;
+        g.fillStyle = col;
+        const sz = r > 7 ? 2 : 1;
+        g.fillRect(Math.round(x), Math.round(y), sz, sz);
+      }
+    }
+    for(let i = 0; i < 8; i++){
+      const a = i * Math.PI / 4 + 0.3;
+      g.fillStyle = pal.center;
+      g.fillRect(Math.round(cx + Math.cos(a) * 2.4), Math.round(cy + Math.sin(a) * 2.4), 2, 2);
+    }
+  } else if(type === 1){
+    const rings = [
+      { n:10, r0:5,   r1:14,   th:4.5, col:pal.mid,   edge:pal.light },
+      { n:9,  r0:3,   r1:10.5, th:4.0, col:pal.light, edge:pal.hi },
+      { n:6,  r0:1,   r1:6.5,  th:3.3, col:pal.mid,   edge:pal.hi }
+    ];
+    rings.forEach((rg, idx) => {
+      for(let p = 0; p < rg.n; p++){
+        const a = (p / rg.n) * Math.PI * 2 + idx * 0.42;
+        for(let s = 0; s < 16; s++){
+          const t = s / 15;
+          const rad = rg.r0 + t * (rg.r1 - rg.r0);
+          const perp = Math.sin(t * Math.PI) * (rg.th * (0.45 + 0.55 * t));
+          for(let w = -perp; w <= perp; w += 1.2){
+            const x = cx + Math.cos(a) * rad - Math.sin(a) * w;
+            const y = cy + Math.sin(a) * rad + Math.cos(a) * w;
+            let col = rg.col;
+            if(Math.abs(w) > perp * 0.68 || t > 0.78) col = rg.edge;
+            if(t < 0.2) col = pal.dark;
+            g.fillStyle = col;
+            g.fillRect(Math.round(x), Math.round(y), 1, 1);
+          }
+        }
+      }
+    });
+    for(let i = 0; i < 6; i++){
+      const a = i * Math.PI / 3;
+      g.fillStyle = pal.center;
+      g.fillRect(Math.round(cx + Math.cos(a) * 2), Math.round(cy + Math.sin(a) * 2), 2, 2);
+    }
+  } else if(type === 2){
+    for(let p = 0; p < 11; p++){
+      const a = (p / 11) * Math.PI * 2;
+      for(let s = 3; s <= 13; s++){
+        const w = Math.sin(((s - 3) / 10) * Math.PI) * 2.6;
+        for(let k = -w; k <= w; k += 1.2){
+          const x = cx + Math.cos(a) * s - Math.sin(a) * k;
+          const y = cy + Math.sin(a) * s + Math.cos(a) * k;
+          let col = pal.hi;
+          if(k > 0) col = pal.light;
+          if(k < -0.8) col = pal.mid;
+          if(s > 11) col = (k > 0) ? pal.hi : pal.light;
+          g.fillStyle = col;
+          g.fillRect(Math.round(x), Math.round(y), 1, 1);
+        }
+      }
+    }
+    for(let y = -3; y <= 3; y++){
+      for(let x = -3; x <= 3; x++){
+        if(x*x + y*y <= 10){
+          g.fillStyle = pal.center;
+          g.fillRect(cx + x, cy + y, 1, 1);
+        }
+      }
+    }
+    g.fillStyle = "#fff3be";
+    g.fillRect(cx - 1, cy - 1, 2, 2);
+  } else {
+    for(let p = 0; p < 5; p++){
+      const a = (p / 5) * Math.PI * 2 - Math.PI / 2;
+      for(let s = 1; s <= 11; s++){
+        const w = Math.sin((s / 11) * Math.PI) * 3.6;
+        for(let k = -w; k <= w; k += 1.2){
+          const x = cx + Math.cos(a) * s - Math.sin(a) * k;
+          const y = cy + Math.sin(a) * s + Math.cos(a) * k;
+          let col = pal.mid;
+          if(s > 7) col = pal.light;
+          if(Math.abs(k) > w * 0.6) col = pal.hi;
+          if(s < 3) col = pal.dark;
+          g.fillStyle = col;
+          g.fillRect(Math.round(x), Math.round(y), 1, 1);
+        }
+      }
+    }
+    for(let y = -2; y <= 2; y++){
+      for(let x = -2; x <= 2; x++){
+        if(x*x + y*y <= 4){
+          g.fillStyle = pal.center;
+          g.fillRect(cx + x, cy + y, 1, 1);
+        }
+      }
+    }
+  }
+  return c;
+}
+
+function buildLeafSprite(){
+  const { c, g } = makeCanvas(18, 18);
+  const greens = ["#2f5334", "#416d44", "#5d8a57", "#86ab72"];
+  for(let i = 0; i < 5; i++){
+    const a = -0.8 + i * 0.65;
+    for(let s = 0; s < 9; s++){
+      const x = 9 + Math.cos(a) * s;
+      const y = 13 + Math.sin(a) * s * 0.75;
+      g.fillStyle = greens[i % 3];
+      g.fillRect(Math.round(x), Math.round(y), 2, 2);
+      if(s > 5){
+        g.fillStyle = greens[3];
+        g.fillRect(Math.round(x), Math.round(y) - 1, 1, 1);
+      }
+    }
+  }
+  return c;
+}
+
+/* =========================================================
+   BUTTERFLY SPRITES
+========================================================= */
+function makeButterflyFrames(mainCol, secondCol, hiCol){
+  const frames = [];
+  for(let f = 0; f < 2; f++){
+    const { c, g } = makeCanvas(24, 20);
+    const cx = 12, cy = 10;
+    const outline = "#25081d";
+
+    const upper = f === 0
+      ? [[0,-1],[1,-6],[5,-8],[9,-6],[10,-3],[8,0],[4,1],[0,1]]
+      : [[0,-2],[2,-7],[5,-8],[6,-5],[5,-2],[2,-1],[0,0]];
+    const lower = f === 0
+      ? [[1,1],[5,1],[8,3],[7,5],[3,5],[1,3]]
+      : [[1,0],[3,1],[5,3],[4,4],[1,3]];
+
+    function drawPoly(poly, col, side){
+      for(let px = 0; px <= 10; px++){
+        for(let py = -9; py <= 9; py++){
+          if(pointInPoly(px + 0.01, py + 0.01, poly)){
+            const x = side > 0 ? cx + px : cx - px - 1;
+            g.fillStyle = col;
+            g.fillRect(x, cy + py, 1, 1);
+          }
+        }
+      }
+    }
+
+    for(const side of [-1, 1]){
+      drawPoly(scalePoly(upper, 1.18), outline, side);
+      drawPoly(scalePoly(lower, 1.18), outline, side);
+      drawPoly(upper, mainCol, side);
+      drawPoly(lower, secondCol, side);
+
+      const hx = side > 0 ? cx + 4 : cx - 5;
+      const hy = f === 0 ? cy - 5 : cy - 6;
+      g.fillStyle = hiCol;
+      g.fillRect(hx, hy, 2, 2);
+      const tx = side > 0 ? cx + 7 : cx - 8;
+      g.fillRect(tx, cy + (f === 0 ? -1 : 0), 1, 1);
+    }
+
+    g.fillStyle = outline;
+    g.fillRect(cx - 2, cy - 5, 4, 12);
+    g.fillStyle = "#ffe08a";
+    g.fillRect(cx - 1, cy - 4, 2, 10);
+    g.fillStyle = "#ffffff";
+    g.fillRect(cx - 1, cy - 5, 1, 2);
+
+    g.fillStyle = "#fff4c8";
+    g.fillRect(cx - 3, cy - 7, 1, 1);
+    g.fillRect(cx - 4, cy - 8, 1, 1);
+    g.fillRect(cx + 2, cy - 7, 1, 1);
+    g.fillRect(cx + 3, cy - 8, 1, 1);
+
+    frames.push(c);
+  }
+  return frames;
+}
+
+const butterflyPalettes = [
+  ["#ff6fa5", "#ffd1e6", "#ffffff"],
+  ["#ffd24a", "#fff0a8", "#ffffff"],
+  ["#ff8f6b", "#ffd4c4", "#ffffff"],
+  ["#c59bff", "#ebddff", "#ffffff"],
+  ["#7fe3ff", "#d8f9ff", "#ffffff"],
+  ["#fff2a8", "#ffffff", "#ffcf5c"]
+];
+
+const flowerSprites = [];
+for(let p = 0; p < FLOWER_PALETTES.length; p++){
+  for(let t = 0; t < 4; t++){
+    flowerSprites.push(buildFlowerSprite(FLOWER_PALETTES[p], t));
+  }
+}
+const leafSprite = buildLeafSprite();
+const butterflySprites = butterflyPalettes.map(p => makeButterflyFrames(p[0], p[1], p[2]));
+
+/* =========================================================
+   CLOUD, MOON, PLANET, LANTERN, HEART SPRITES
+========================================================= */
+let cloudSprites = [];
+let moonSprite = null;
+let planetSprites = [];
+let lanternSprites = [];
+let skyHeartSprites = [];
+
+function buildCloudSprite(wBlocks, hBlocks, block = 4){
+  const w = wBlocks * block;
+  const h = hBlocks * block;
+  const { c, g } = makeCanvas(w, h);
+  const puffs = [];
+  const n = 3 + Math.floor(Math.random() * 2);
+  for(let i = 0; i < n; i++){
+    puffs.push({
+      cx: wBlocks * (0.15 + 0.7 * (i + 0.5) / n + (Math.random() - 0.5) * 0.06),
+      r: hBlocks * (0.28 + Math.random() * 0.22),
+      hgt: hBlocks * (0.32 + Math.random() * 0.22)
+    });
+  }
+  for(let bx = 0; bx < wBlocks; bx++){
+    let topY = hBlocks;
+    for(const p of puffs){
+      const dx = bx + 0.5 - p.cx;
+      if(Math.abs(dx) < p.r){
+        const profile = Math.sqrt(Math.max(0, 1 - (dx / p.r) * (dx / p.r)));
+        const puffTop = (hBlocks - p.hgt) - profile * p.hgt * 0.82;
+        if(puffTop < topY) topY = puffTop;
+      }
+    }
+    const baseTop = hBlocks - hBlocks * 0.34;
+    if(topY > baseTop) topY = baseTop;
+    topY = Math.max(0, Math.floor(topY));
+
+    for(let by = topY; by < hBlocks; by++){
+      let col = "#fffafc";
+      if(by === topY) col = "#ffffff";
+      else if(by < topY + 2) col = "#fff7fc";
+      else if(by >= hBlocks - 2) col = "#e8c6ec";
+      else col = "#f7e4f6";
+      g.fillStyle = col;
+      g.fillRect(bx * block, by * block, block, block);
+    }
+  }
+  return c;
+}
+
+function buildCloudSprites(){
+  cloudSprites = [];
+  cloudSprites.push(buildCloudSprite(26, 9, 4));
+  cloudSprites.push(buildCloudSprite(32, 11, 4));
+  cloudSprites.push(buildCloudSprite(22, 8, 4));
+  cloudSprites.push(buildCloudSprite(38, 12, 4));
+  cloudSprites.push(buildCloudSprite(29, 10, 4));
+}
+
+function buildSkyHeartSprites(){
+  skyHeartSprites = [];
+  const palettes = [
+    ["#ff9ec4", "#ffe1ee", "#c95f8e"],
+    ["#ffe6a6", "#fff7d6", "#c79a45"],
+    ["#ffd1e0", "#fff5fa", "#c77a99"]
+  ];
+  const template = [
+    ".##.##.",
+    "#######",
+    "#######",
+    ".#####.",
+    "..###..",
+    "...#..."
+  ];
+  const block = 3;
+  for(const pal of palettes){
+    const { c, g } = makeCanvas(7 * block, 6 * block);
+    for(let r = 0; r < template.length; r++){
+      for(let q = 0; q < template[r].length; q++){
+        if(template[r][q] === "#"){
+          let col = pal[0];
+          if(r < 2) col = pal[1];
+          else if(r === template.length - 1) col = pal[2];
+          g.fillStyle = col;
+          g.fillRect(q * block, r * block, block, block);
+        }
+      }
+    }
+    skyHeartSprites.push(c);
+  }
+}
+
+function buildSkyObjectSprites(){
+  {
+    const block = 4;
+    const wB = 16, hB = 16;
+    const { c, g } = makeCanvas(wB * block, hB * block);
+    for(let by = 0; by < hB; by++){
+      for(let bx = 0; bx < wB; bx++){
+        const x = bx + 0.5 - 8;
+        const y = by + 0.5 - 8;
+        const inMain = (x*x + y*y) <= 7.4*7.4;
+        const x2 = bx + 0.5 - 10.2;
+        const y2 = by + 0.5 - 6.0;
+        const inCut = (x2*x2 + y2*y2) <= 6.2*6.2;
+        if(inMain && !inCut){
+          g.fillStyle = (by < 6 && bx < 8) ? "#fff7dc" : "#ffe9a8";
+          g.fillRect(bx*block, by*block, block, block);
+        }
+      }
+    }
+    moonSprite = c;
+  }
+
+  planetSprites = [];
+  const planetCols = [
+    ["#ffb3d1", "#ffe4f0", "#c46a94"],
+    ["#b6e8ff", "#e4f9ff", "#5c95b8"],
+    ["#ffe39a", "#fff5cc", "#b88a45"]
+  ];
+  for(const cols of planetCols){
+    const block = 3;
+    const wB = 10, hB = 8;
+    const { c, g } = makeCanvas(wB * block, hB * block);
+    for(let by = 0; by < hB; by++){
+      for(let bx = 0; bx < wB; bx++){
+        const x = bx + 0.5 - 5;
+        const y = by + 0.5 - 4;
+        const d = x*x + y*y;
+        if(d <= 12.5){
+          g.fillStyle = (x + y < -1) ? cols[1] : cols[0];
+          g.fillRect(bx*block, by*block, block, block);
+          if((bx*7 + by*11) % 9 === 0){
+            g.fillStyle = cols[2];
+            g.fillRect(bx*block, by*block, block, block);
+          }
+        }
+      }
+    }
+    g.fillStyle = "#fff2c8";
+    for(let bx = 1; bx <= 8; bx++){
+      if(Math.abs(bx - 4.5) > 1.6){
+        g.fillRect(bx*block, 4*block - 1, block, 1);
+      }
+    }
+    planetSprites.push(c);
+  }
+
+  lanternSprites = [];
+  for(const col of ["#ff9cc2", "#ffe29a", "#d9b8ff"]){
+    const block = 3;
+    const { c, g } = makeCanvas(7 * block, 10 * block);
+    for(let by = 1; by <= 4; by++){
+      for(let bx = 1; bx <= 5; bx++){
+        const dx = bx + 0.5 - 3.5;
+        const dy = by + 0.5 - 3.2;
+        if(Math.abs(dx) < 2.4 - Math.abs(dy) * 0.45){
+          g.fillStyle = col;
+          g.fillRect(bx*block, by*block, block, block);
+        }
+      }
+    }
+    g.fillStyle = "#fff7ef";
+    g.fillRect(2*block, 2*block, block, block);
+    g.fillStyle = "#ffe9c4";
+    g.fillRect(3*block + 1, 5*block, 1, 4*block);
+    lanternSprites.push(c);
+  }
+}
+
+/* =========================================================
+   MESSAGES
+========================================================= */
+const RAW_PAGES = [
+  `Pukuuu hagguu, ❤️
+
+Honey,
+
+I know I made things difficult for you, and I'm genuinely sorry.`,
+
+  `You were tired, exhausted and crying. I knew you needed someone to stay, and I should have stayed. I should have just been there with you, listening to you, holding space for everything you were feeling.`,
+
+  `Instead, I left because I thought I was bothering you by being dramatic. Sweetheart, I should have understood that you were already having a difficult time. You didn't need me to leave. You needed me to be there.`,
+
+  `I'm sorry I didn't listen more. I'm sorry I didn't stay. And I'm sorry I didn't simply keep saying sorry and let you express everything you were feeling.`,
+
+  `And honestly, after that, I kept waiting for your text. I was hoping you'd message me so I could apologise properly, with all the tears and everything I wanted to say.`,
+
+  `When you didn't, I felt sad. Not because you owed me a message, honey, because we're so used to finding each other and talking right after things like this. And when that didn't happen, I realised just how badly I'd messed things up.`,
+
+  `I understand that you had your reasons. I know you were already feeling low, tired and emotionally exhausted. I should have been more considerate of that.
+
+I'm sorry, babee. I really am.`,
+
+  `I lovee youu so much, pukuuu. And please know that none of this was intentional. I never wanted to make your already difficult day any harder.`,
+
+  `You deserved patience, understanding and someone who would simply stay and listen.
+
+I should have been that person.`,
+
+  `I'm sorryy, meroo pukuu. I lovee youu. ❤️`
+];
+const NUM_PARTS = RAW_PAGES.length;
+
+const PAGE_FONT = '"Corinthia", "Italianno", "Cormorant Garamond", cursive';
+const FINAL_FONT = '"Italianno", "Corinthia", "Cormorant Garamond", cursive';
+
+function splitChars(str){
+  if(window.Intl && Intl.Segmenter){
+    const seg = new Intl.Segmenter("en", { granularity:"grapheme" });
+    return Array.from(seg.segment(str), s => s.segment);
+  }
+  const arr = Array.from(str);
+  const out = [];
+  for(let i = 0; i < arr.length; i++){
+    let ch = arr[i];
+    while(i + 1 < arr.length && (arr[i + 1] === "\uFE0F" || arr[i + 1] === "\u200D" || ch.endsWith("\u200D"))){
+      ch += arr[++i];
+    }
+    out.push(ch);
+  }
+  return out;
+}
+
+let pages = [];
+let pageIndex = 0;
+let pageRevealed = 0;
+let pageCharTimer = 0;
+let pageComplete = false;
+let pageDwellTimer = 0;
+let lastCharPos = { x: 0, y: 0 };
+
+function computePageLayout(text){
+  const fontSize = Math.max(27, Math.min(40, vw * 0.075));
+  const lineH = fontSize * 1.38;
+  tctx.font = `400 ${fontSize}px ${PAGE_FONT}`;
+  const maxW = Math.min(vw * 0.86, 620);
+
+  const paragraphs = text.split("\n");
+  const lines = [];
+
+  for(const para of paragraphs){
+    if(para.trim() === ""){
+      lines.push({ text:"", pause:true });
+      continue;
+    }
+    const words = para.trim().split(" ");
+    let cur = "";
+    const wrapped = [];
+    for(const w of words){
+      const test = cur ? cur + " " + w : w;
+      if(tctx.measureText(test).width > maxW && cur){
+        wrapped.push(cur);
+        cur = w;
+      } else {
+        cur = test;
+      }
+    }
+    if(cur) wrapped.push(cur);
+    wrapped.forEach((ln, i) => {
+      lines.push({ text:ln, pause:(i === wrapped.length - 1) });
+    });
+  }
+
+  let maxLineW = 0;
+  for(const ln of lines){
+    if(ln.text){
+      const w = tctx.measureText(ln.text).width;
+      if(w > maxLineW) maxLineW = w;
+    }
+  }
+  const blockX = (vw - maxLineW) * 0.5;
+
+  let totalH = 0;
+  for(const ln of lines){
+    totalH += ln.text ? lineH : lineH * 0.72;
+  }
+
+  let startY = vh * 0.46 - totalH * 0.5;
+  startY = Math.max(vh * 0.09, startY);
+  if(startY + totalH > vh - 68){
+    startY = Math.max(18, vh - 68 - totalH);
+  }
+
+  const chars = [];
+  let curY = startY + fontSize * 0.82;
+
+  lines.forEach((ln, li) => {
+    if(!ln.text){
+      chars.push({ ch:"\n", x:0, y:curY, w:0, pause:true });
+      curY += lineH * 0.72;
+      return;
+    }
+    let x = blockX;
+    for(const ch of splitChars(ln.text)){
+      const w = tctx.measureText(ch).width;
+      chars.push({ ch, x, y:curY, w, pause:false });
+      x += w;
+    }
+    curY += lineH;
+    if(ln.pause && li < lines.length - 1){
+      chars.push({ ch:"\n", x:0, y:curY, w:0, pause:true });
+    }
+  });
+
+  return { chars, fontSize, lineH, maxLineW, blockX, startY, totalH };
+}
+
+function buildPagesForViewport(){
+  pages = RAW_PAGES.map(t => computePageLayout(t));
+  if(pages.length){
+    if(pageIndex >= pages.length) pageIndex = pages.length - 1;
+    const p = pages[pageIndex];
+    if(p){
+      pageRevealed = Math.min(pageRevealed, p.chars.length);
+      if(pageRevealed >= p.chars.length) pageComplete = true;
+    }
+  }
+}
+
+/* =========================================================
+   FLOWER WORLD (THICKER)
+========================================================= */
+let worldW = 0, worldH = 0;
+let flowerWorld = null;
+let foregroundFlowers = [];
+let flowerPanTime = 0;
+let camX = 0, camY = 0;
+let arriveTiles = [];
+
+function buildFlowerWorld(){
+  worldW = Math.max(Math.ceil(vw * 1.75), vw + 300);
+  worldH = Math.max(Math.ceil(vh * 1.12), vh + 180);
+
+  const { c, g } = makeCanvas(worldW, worldH);
+  g.imageSmoothingEnabled = false;
+
+  g.fillStyle = "#42142d";
+  g.fillRect(0, 0, worldW, worldH);
+
+  const area = worldW * worldH;
+
+  const leafCount = Math.round(area / 9000);
+  for(let i = 0; i < leafCount; i++){
+    const x = Math.random() * worldW;
+    const y = Math.random() * worldH;
+    const s = 2 + Math.floor(Math.random() * 3);
+    g.drawImage(leafSprite, Math.round(x), Math.round(y), 18 * s, 18 * s);
+  }
+
+  const bigCount = Math.round(area / 2300);
+  for(let i = 0; i < bigCount; i++){
+    const spr = flowerSprites[Math.floor(Math.random() * flowerSprites.length)];
+    const s = 3 + Math.floor(Math.random() * 4);
+    const w = 32 * s;
+    const x = Math.round(Math.random() * worldW - w/2);
+    const y = Math.round(Math.random() * worldH - w/2);
+    g.drawImage(spr, x, y, w, w);
+  }
+
+  const midCount = Math.round(area / 1500);
+  for(let i = 0; i < midCount; i++){
+    const spr = flowerSprites[Math.floor(Math.random() * flowerSprites.length)];
+    const s = 2 + Math.floor(Math.random() * 3);
+    const w = 32 * s;
+    const x = Math.round(Math.random() * worldW - w/2);
+    const y = Math.round(Math.random() * worldH - w/2);
+    g.drawImage(spr, x, y, w, w);
+  }
+
+  const smallCount = Math.round(area / 2800);
+  for(let i = 0; i < smallCount; i++){
+    const spr = flowerSprites[Math.floor(Math.random() * flowerSprites.length)];
+    const s = 1 + Math.floor(Math.random() * 3);
+    const w = 32 * s;
+    const x = Math.round(Math.random() * worldW - w/2);
+    const y = Math.round(Math.random() * worldH - w/2);
+    g.drawImage(spr, x, y, w, w);
+  }
+
+  const tinyCount = Math.round(area / 5200);
+  for(let i = 0; i < tinyCount; i++){
+    const spr = flowerSprites[Math.floor(Math.random() * flowerSprites.length)];
+    const s = 1;
+    const w = 32 * s;
+    const x = Math.round(Math.random() * worldW - w/2);
+    const y = Math.round(Math.random() * worldH - w/2);
+    g.drawImage(spr, x, y, w, w);
+  }
+
+  flowerWorld = c;
+
+  foregroundFlowers = [];
+  const fgCount = vw < 600 ? 84 : 132;
+  for(let i = 0; i < fgCount; i++){
+    const spr = flowerSprites[Math.floor(Math.random() * flowerSprites.length)];
+    const s = 3 + Math.floor(Math.random() * 3);
+    foregroundFlowers.push({
+      x: Math.random() * worldW,
+      y: Math.random() * worldH,
+      scale: s,
+      spr,
+      vx: (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 10),
+      vy: (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 7),
+      phase: Math.random() * Math.PI * 2,
+      bob: 6 + Math.random() * 10
+    });
+  }
+}
+
+function buildArrival(){
+  arriveTiles = [];
+  const TS = vw < 600 ? 80 : 100;
+  const cols = Math.ceil(vw / TS);
+  const rows = Math.ceil(vh / TS);
+  for(let r = 0; r < rows; r++){
+    for(let c = 0; c < cols; c++){
+      const tx = c * TS;
+      const ty = r * TS;
+      const ang = Math.random() * Math.PI * 2;
+      const dist = Math.hypot(vw, vh) * (0.70 + Math.random() * 0.65);
+      arriveTiles.push({
+        tx, ty, sx: tx, sy: ty, size: TS,
+        startX: tx + TS/2 + Math.cos(ang) * dist,
+        startY: ty + TS/2 + Math.sin(ang) * dist,
+        startScale: 0.35 + Math.random() * 0.25,
+        delay: Math.random() * 0.5,
+        dur: 0.5
+      });
+    }
+  }
+  foregroundFlowers.forEach(f => {
+    const ang = Math.random() * Math.PI * 2;
+    const dist = Math.hypot(vw, vh) * (0.72 + Math.random() * 0.65);
+    f.arriveStartX = f.x + Math.cos(ang) * dist;
+    f.arriveStartY = f.y + Math.sin(ang) * dist;
+    f.arriveDelay = Math.random() * 0.5;
+    f.arriveDur = 0.46;
+  });
+}
+
+/* =========================================================
+   SKY WORLD
+========================================================= */
+let skyCanvas = null;
+let skyStep = 300;
+let skyWorldW = 2000;
+let skyCamX = 0;
+
+let stars = [];
+let clouds = [];
+let skyCelestials = [];
+let skyLanterns = [];
+let skyHearts = [];
+let skyDust = [];
+let shootingStars = [];
+let shootTimer = 2.0;
+
+function paintDitherGradient(g, w, h, stops, block = 4, ditherAmp = 14){
+  const bayer = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5]
+  ];
+  function colorAt(t){
+    for(let i = 0; i < stops.length - 1; i++){
+      const a = stops[i], b = stops[i + 1];
+      if(t >= a[0] && t <= b[0]){
+        const f = (t - a[0]) / ((b[0] - a[0]) || 1);
+        return [
+          a[1][0] + (b[1][0] - a[1][0]) * f,
+          a[1][1] + (b[1][1] - a[1][1]) * f,
+          a[1][2] + (b[1][2] - a[1][2]) * f
+        ];
+      }
+    }
+    return stops[stops.length - 1][1];
+  }
+  for(let y = 0; y < h; y += block){
+    const ty = y / Math.max(1, h - 1);
+    for(let x = 0; x < w; x += block){
+      const rgb = colorAt(ty);
+      const d = (bayer[((y / block) | 0) & 3][((x / block) | 0) & 3] / 16 - 0.5) * ditherAmp;
+      const r = Math.max(0, Math.min(255, Math.round(rgb[0] + d)));
+      const gr = Math.max(0, Math.min(255, Math.round(rgb[1] + d)));
+      const b = Math.max(0, Math.min(255, Math.round(rgb[2] + d)));
+      g.fillStyle = `rgb(${r},${gr},${b})`;
+      g.fillRect(x, y, block, block);
+    }
+  }
+}
+
+function buildSky(){
+  const { c, g } = makeCanvas(vw, vh);
+  const stops = [
+    [0.00, [9, 7, 33]],
+    [0.24, [27, 18, 63]],
+    [0.48, [58, 27, 82]],
+    [0.70, [124, 49, 104]],
+    [0.86, [201, 111, 142]],
+    [1.00, [247, 183, 193]]
+  ];
+  paintDitherGradient(g, vw, vh, stops, 4, 14);
+
+  const nebCols = [
+    [255, 150, 220], [150, 180, 255], [255, 210, 150], [200, 150, 255]
+  ];
+  for(let n = 0; n < 16; n++){
+    const cx = Math.random() * vw;
+    const cy = Math.random() * vh * 0.78;
+    const rad = 50 + Math.random() * 140;
+    const col = nebCols[n % nebCols.length];
+    const block = 8;
+    for(let by = Math.floor((cy - rad) / block) * block; by <= cy + rad; by += block){
+      for(let bx = Math.floor((cx - rad) / block) * block; bx <= cx + rad; bx += block){
+        const d = Math.hypot(bx + block/2 - cx, by + block/2 - cy);
+        if(d > rad) continue;
+        const a = 0.07 * (1 - d / rad);
+        if(a > 0.004){
+          g.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${a.toFixed(3)})`;
+          g.fillRect(bx, by, block, block);
+        }
+      }
+    }
+  }
+
+  for(let i = 0; i < 150; i++){
+    const x = Math.floor(Math.random() * (vw / 4)) * 4;
+    const y = Math.floor((vh * (0.70 + Math.random() * 0.28)) / 4) * 4;
+    g.fillStyle = Math.random() < 0.5 ? "rgba(255,220,225,0.12)" : "rgba(255,190,215,0.10)";
+    g.fillRect(x, y, 4, 4);
+  }
+
+  skyCanvas = c;
+}
+
+function initStars(){
+  stars = [];
+  const count = Math.min(5200, Math.round(skyWorldW * vh * 0.00046));
+  for(let i = 0; i < count; i++){
+    const r = Math.random();
+    stars.push({
+      x: Math.random() * skyWorldW,
+      y: Math.random() * vh * 0.84,
+      size: r < 0.68 ? 2 : (r < 0.92 ? 1 : 3),
+      kind: r < 0.76 ? 0 : (r < 0.93 ? 1 : 2),
+      phase: Math.random() * Math.PI * 2,
+      speed: 1.1 + Math.random() * 2.5,
+      col: Math.random() < 0.45 ? "#fff7d8" : (Math.random() < 0.55 ? "#ffffff" : (Math.random() < 0.7 ? "#ffd9ec" : "#d7f4ff"))
+    });
+  }
+}
+
+function initClouds(){
+  clouds = [];
+  const perView = vw < 600 ? 8 : 12;
+  const n = Math.max(10, Math.round((skyWorldW / vw) * perView));
+  for(let i = 0; i < n; i++){
+    const spr = cloudSprites[Math.floor(Math.random() * cloudSprites.length)];
+    clouds.push({
+      x: Math.random() * skyWorldW,
+      y: vh * (0.06 + Math.random() * 0.68),
+      speed: 4 + Math.random() * 12,
+      alpha: 0.55 + Math.random() * 0.38,
+      bobPhase: Math.random() * Math.PI * 2,
+      bobAmp: 3 + Math.random() * 4,
+      spr
+    });
+  }
+}
+
+function initSkyObjects(){
+  skyCelestials = [];
+  for(let i = 0; i < NUM_PARTS; i++){
+    const locX = i * skyStep;
+
+    const isMoon = (i % 2 === 0);
+    const mainSpr = isMoon ? moonSprite : planetSprites[i % planetSprites.length];
+    if(mainSpr){
+      skyCelestials.push({
+        x: locX + vw * (0.12 + Math.random() * 0.22),
+        y: vh * (0.10 + Math.random() * 0.18),
+        spr: mainSpr,
+        isMoon,
+        scale: 1,
+        bob: Math.random() * Math.PI * 2
+      });
+    }
+
+    const p2 = planetSprites[(i + 1) % planetSprites.length];
+    skyCelestials.push({
+      x: locX + vw * (0.66 + Math.random() * 0.22),
+      y: vh * (0.12 + Math.random() * 0.22),
+      spr: p2,
+      isMoon: false,
+      scale: 0.75 + Math.random() * 0.25,
+      bob: Math.random() * Math.PI * 2
+    });
+
+    const p3 = planetSprites[(i + 2) % planetSprites.length];
+    skyCelestials.push({
+      x: locX + vw * (0.36 + Math.random() * 0.28),
+      y: vh * (0.06 + Math.random() * 0.12),
+      spr: p3,
+      isMoon: false,
+      scale: 0.55 + Math.random() * 0.2,
+      bob: Math.random() * Math.PI * 2
+    });
+  }
+
+  skyLanterns = [];
+  const lanternCount = NUM_PARTS * 3;
+  for(let i = 0; i < lanternCount; i++){
+    skyLanterns.push({
+      x: Math.random() * skyWorldW,
+      y: vh * (0.2 + Math.random() * 0.65),
+      speed: 6 + Math.random() * 8,
+      wob: Math.random() * Math.PI * 2,
+      spr: lanternSprites[i % lanternSprites.length],
+      alpha: 0.8 + Math.random() * 0.18
+    });
+  }
+
+  shootingStars = [];
+  shootTimer = 1.7;
+}
+
+function initSkyHearts(){
+  skyHearts = [];
+  const n = 26;
+  for(let i = 0; i < n; i++){
+    skyHearts.push({
+      x: Math.random() * skyWorldW,
+      y: vh * (0.12 + Math.random() * 0.72),
+      speed: 4 + Math.random() * 7,
+      wob: Math.random() * Math.PI * 2,
+      spr: skyHeartSprites[i % skyHeartSprites.length],
+      alpha: 0.55 + Math.random() * 0.35
+    });
+  }
+}
+
+function initSkyDust(){
+  skyDust = [];
+  const n = vw < 600 ? 55 : 85;
+  for(let i = 0; i < n; i++){
+    skyDust.push({
+      x: Math.random() * vw,
+      y: Math.random() * vh,
+      vx: (Math.random() - 0.5) * 12,
+      vy: -4 - Math.random() * 12,
+      phase: Math.random() * Math.PI * 2,
+      speed: 1.2 + Math.random() * 2.2,
+      size: Math.random() < 0.3 ? 3 : 2,
+      col: Math.random() < 0.5 ? "#fff6c8" : (Math.random() < 0.6 ? "#ffe0f0" : "#d9f4ff")
+    });
+  }
+}
+
+function buildSkyWorld(){
+  skyStep = Math.max(vw * 0.85, 280);
+  skyWorldW = (NUM_PARTS - 1) * skyStep + vw + 300;
+  initStars();
+  initClouds();
+  initSkyObjects();
+  initSkyHearts();
+}
+
+/* =========================================================
+   ENDING PARADISE SKY & HIGHLAND
+========================================================= */
+let endingSkyCanvas = null;
+let highlandCanvas = null;
+let endingBackClouds = [];
+let endingFrontClouds = [];
+let endingPetalTimer = 0;
+
+function hillTopAt(x){
+  const nx = x / Math.max(1, vw);
+  const clamped = clamp(nx, 0, 1);
+  const hump = Math.pow(Math.sin(Math.PI * clamped), 0.75);
+  const ridge = Math.sin(x * 0.012) * 5 + Math.sin(x * 0.027 + 1.3) * 3;
+  return vh * 0.80 - hump * (vh * 0.15) + ridge;
+}
+
+function buildEndingSky(){
+  const { c, g } = makeCanvas(vw, vh);
+  g.imageSmoothingEnabled = false;
+
+  const stops = [
+    [0.00, [86, 76, 156]],
+    [0.20, [128, 104, 184]],
+    [0.40, [196, 132, 180]],
+    [0.58, [244, 172, 184]],
+    [0.76, [255, 210, 168]],
+    [1.00, [255, 242, 214]]
+  ];
+  paintDitherGradient(g, vw, vh, stops, 4, 12);
+
+  const sx = vw * 0.67;
+  const sy = vh * (vw < 600 ? 0.18 : 0.20);
+  const R = Math.min(vw, vh) * 0.10;
+  const block = 4;
+  const bx0 = Math.floor((sx - R * 2.2) / block) * block;
+  const bx1 = Math.ceil((sx + R * 2.2) / block) * block;
+  const by0 = Math.floor((sy - R * 2.2) / block) * block;
+  const by1 = Math.ceil((sy + R * 2.2) / block) * block;
+
+  for(let by = by0; by <= by1; by += block){
+    for(let bx = bx0; bx <= bx1; bx += block){
+      const dx = bx + block/2 - sx;
+      const dy = by + block/2 - sy;
+      const dist = Math.hypot(dx, dy);
+      if(dist > R * 2.15) continue;
+      if(dist <= R){
+        const f = dist / R;
+        let col;
+        if(f < 0.42) col = "#fffbe6";
+        else if(f < 0.68) col = "#fff0a8";
+        else if(f < 0.88) col = "#ffdc76";
+        else col = "#ffc454";
+        g.fillStyle = col;
+        g.fillRect(bx, by, block, block);
+      } else {
+        const a = 0.20 * (1 - (dist - R) / (R * 1.15));
+        if(a > 0.015){
+          g.fillStyle = `rgba(255,236,170,${a.toFixed(3)})`;
+          g.fillRect(bx, by, block, block);
+        }
+      }
+    }
+  }
+
+  const rays = 20;
+  for(let i = 0; i < rays; i++){
+    const ang = (i / rays) * Math.PI * 2 + 0.08;
+    const len = R * (1.55 + (i % 2 ? 0.45 : 0.18));
+    for(let d = R * 1.25; d <= len; d += 6){
+      const rx = sx + Math.cos(ang) * d;
+      const ry = sy + Math.sin(ang) * d;
+      const sz = (d < R * 1.55) ? 4 : 2;
+      g.fillStyle = (i % 3 === 0) ? "#fff9dd" : ((i % 2 === 0) ? "#ffeaa4" : "#ffd97a");
+      g.fillRect(Math.round(rx / 2) * 2, Math.round(ry / 2) * 2, sz, sz);
+    }
+  }
+
+  function drawIslet(cx, cy, scale){
+    const b = 4;
+    for(let p = 0; p < 4; p++){
+      const ox = (p - 1.5) * 16 * scale;
+      const rr = (12 - Math.abs(p - 1.5) * 2.2) * scale;
+      const rw = rr * 1.8;
+      const rh = rr * 0.9;
+      for(let yy = -rh; yy <= rh; yy += b){
+        for(let xx = -rw; xx <= rw; xx += b){
+          if((xx * xx) / (rw * rw) + (yy * yy) / (rh * rh) <= 1){
+            g.fillStyle = yy < 0 ? "#fffaf4" : "#f3dfe9";
+            g.fillRect(Math.round(cx + ox + xx), Math.round(cy + yy + rh * 0.4), b, b);
+          }
+        }
+      }
+    }
+    const gw = 38 * scale, gh = 8 * scale;
+    for(let yy = 0; yy < gh; yy += b){
+      for(let xx = 0; xx < gw; xx += b){
+        const nx = (xx - gw/2) / (gw/2);
+        const ny = yy / gh;
+        if(Math.abs(nx) + ny * 0.9 <= 1){
+          g.fillStyle = ny < 0.45 ? "#b9dc8a" : "#6fa85c";
+          g.fillRect(Math.round(cx - gw/2 + xx), Math.round(cy - 6 * scale + yy), b, b);
+        }
+      }
+    }
+    for(let i = 0; i < 5; i++){
+      const spr = flowerSprites[Math.floor(Math.random() * flowerSprites.length)];
+      const fs = 1 + Math.floor(Math.random() * 2);
+      g.drawImage(spr, Math.round(cx + (Math.random() - 0.5) * gw * 0.75), Math.round(cy - 12 * scale + (Math.random() - 0.5) * 5), 32 * fs, 32 * fs);
+    }
+  }
+  drawIslet(vw * 0.18, vh * 0.44, vw < 600 ? 0.8 : 1.0);
+  drawIslet(vw * 0.84, vh * 0.40, vw < 600 ? 0.75 : 0.95);
+  drawIslet(vw * 0.52, vh * 0.50, vw < 600 ? 0.65 : 0.8);
+
+  const cn = vw < 600 ? 5 : 7;
+  for(let i = 0; i < cn; i++){
+    const spr = cloudSprites[Math.floor(Math.random() * cloudSprites.length)];
+    const x = (i + 0.2) * vw / cn - 40 + Math.random() * 40;
+    const y = vh * (0.28 + Math.random() * 0.28);
+    g.globalAlpha = 0.55 + Math.random() * 0.3;
+    g.drawImage(spr, Math.round(x), Math.round(y), Math.round(spr.width * 0.8), Math.round(spr.height * 0.8));
+    g.globalAlpha = 1;
+  }
+
+  endingSkyCanvas = c;
+}
+
+function buildHighland(){
+  const { c, g } = makeCanvas(vw, vh);
+  g.imageSmoothingEnabled = false;
+  const block = 4;
+
+  for(let bx = 0; bx < vw; bx += block){
+    const ht = hillTopAt(bx + block / 2);
+    const startY = Math.floor(ht / block) * block;
+    for(let by = startY; by < vh; by += block){
+      const depth = (by - ht) / (vh - ht + 1);
+      let col;
+      if(depth < 0.06) col = "#c9e58f";
+      else if(depth < 0.18) col = "#9fd377";
+      else if(depth < 0.36) col = "#7eb765";
+      else if(depth < 0.58) col = "#669e56";
+      else if(depth < 0.80) col = "#538848";
+      else col = "#42753d";
+      const n = (bx * 13 + by * 7) % 17;
+      if(n === 0) col = "#dcee9a";
+      else if(n === 1) col = "#3b6837";
+      else if(n === 2) col = "#b4d987";
+      g.fillStyle = col;
+      g.fillRect(bx, by, block, block);
+    }
+  }
+
+  const grassCount = Math.round(vw / 9);
+  for(let i = 0; i < grassCount; i++){
+    const x = Math.random() * vw;
+    const ht = hillTopAt(x);
+    const y = ht + 4 + Math.random() * Math.max(20, vh - ht - 10);
+    const s = 2 + Math.floor(Math.random() * 2);
+    g.drawImage(leafSprite, Math.round(x), Math.round(y), 18 * s, 18 * s);
+  }
+
+  const targetFlowers = Math.round((vw * vh) / 1300);
+  for(let i = 0; i < targetFlowers; i++){
+    const x = Math.random() * vw;
+    const ht = hillTopAt(x);
+    const maxDepth = Math.max(20, vh - ht - 12);
+    const y = ht + 8 + Math.random() * maxDepth;
+    const depth = (y - ht) / Math.max(1, vh - ht);
+    const s = 2 + Math.floor(depth * 2.6 + Math.random() * 1.3);
+    const spr = flowerSprites[Math.floor(Math.random() * flowerSprites.length)];
+    const w = 32 * s;
+    g.drawImage(spr, Math.round(x - w/2), Math.round(y - w/2), w, w);
+  }
+
+  for(let i = 0; i < 120; i++){
+    const x = Math.random() * vw;
+    const ht = hillTopAt(x);
+    const y = ht + 14 + Math.random() * Math.max(10, vh - ht - 18);
+    g.fillStyle = Math.random() < 0.45 ? "#fff4b6" : (Math.random() < 0.55 ? "#ffd2e5" : "#e4d0ff");
+    g.fillRect(Math.round(x), Math.round(y), 2, 2);
+  }
+
+  highlandCanvas = c;
+}
+
+function initEndingClouds(){
+  endingBackClouds = [];
+  endingFrontClouds = [];
+  const nBack = vw < 600 ? 4 : 6;
+  for(let i = 0; i < nBack; i++){
+    const spr = cloudSprites[Math.floor(Math.random() * cloudSprites.length)];
+    endingBackClouds.push({
+      x: Math.random() * (vw + 160) - 80,
+      y: vh * (0.58 + Math.random() * 0.16),
+      speed: 3 + Math.random() * 5,
+      alpha: 0.65 + Math.random() * 0.3,
+      bobPhase: Math.random() * Math.PI * 2,
+      spr
+    });
+  }
+  const nFront = vw < 600 ? 3 : 4;
+  for(let i = 0; i < nFront; i++){
+    const spr = cloudSprites[Math.floor(Math.random() * cloudSprites.length)];
+    endingFrontClouds.push({
+      x: Math.random() * (vw + 180) - 90,
+      y: vh * (0.84 + Math.random() * 0.12),
+      speed: 5 + Math.random() * 6,
+      alpha: 0.78 + Math.random() * 0.2,
+      bobPhase: Math.random() * Math.PI * 2,
+      spr
+    });
+  }
+}
+
+/* =========================================================
+   BUTTERFLIES (40% SMALLER, ORDERLY DURING WRITING)
+========================================================= */
+const BF_COUNT = 24;
+let butterflies = [];
+
+function pickButterflyScale(i){
+  const base = vw < 520
+    ? (i === 0 ? 3 : (i % 3 === 0 ? 3 : 2))
+    : (i === 0 ? 4 : (i % 3 === 0 ? 4 : 3));
+  return base * 0.6;
+}
+
+function initButterflyArrival(resetPos){
+  for(const b of butterflies){
+    const tx = vw * (0.10 + Math.random() * 0.8);
+    const ty = vh * (0.12 + Math.random() * 0.7);
+    const ang = Math.random() * Math.PI * 2;
+    const dist = Math.hypot(vw, vh) * (0.68 + Math.random() * 0.55);
+    b.arriveTX = tx;
+    b.arriveTY = ty;
+    b.arriveStartX = tx + Math.cos(ang) * dist;
+    b.arriveStartY = ty + Math.sin(ang) * dist;
+    b.arriveDelay = Math.random() * 0.48;
+    b.arriveDur = 0.48;
+    if(resetPos){
+      b.x = b.arriveStartX;
+      b.y = b.arriveStartY;
+    }
+  }
+}
+
+function initButterflies(){
+  butterflies = [];
+  for(let i = 0; i < BF_COUNT; i++){
+    butterflies.push({
+      id: i,
+      x: vw * (0.1 + Math.random() * 0.8),
+      y: vh * (0.12 + Math.random() * 0.7),
+      vx: (Math.random() - 0.5) * 90,
+      vy: (Math.random() - 0.5) * 70,
+      dir: Math.random() < 0.5 ? -1 : 1,
+      phase: Math.random() * Math.PI * 2,
+      flapSpeed: 10 + Math.random() * 7,
+      scale: pickButterflyScale(i),
+      pal: i % butterflySprites.length,
+      trailTimer: 0,
+      trailInterval: i === 0 ? 0.05 : (0.06 + Math.random() * 0.05),
+      heartT: (i / BF_COUNT) * Math.PI * 2 + 0.05,
+      shiftSpeed: 0,
+      shiftPhase: 0,
+      homeX: vw * 0.5,
+      homeY: vh * 0.5,
+      homePhase: Math.random() * Math.PI * 2
+    });
+  }
+  initButterflyArrival(false);
+}
+
+function assignWritingHomes(){
+  let idx = 0;
+  const total = Math.max(1, BF_COUNT - 1);
+  for(const b of butterflies){
+    if(b.id === 0) continue;
+    const t = idx / total;
+    idx++;
+    let x, y;
+    if(t < 0.40){
+      const u = t / 0.40;
+      x = vw * (0.05 + u * 0.90);
+      y = vh * (0.075 + Math.sin(u * Math.PI) * 0.045 + (idx % 3) * 0.012);
+    } else if(t < 0.62){
+      const u = (t - 0.40) / 0.22;
+      x = vw * (0.91 + Math.sin(u * Math.PI) * 0.025);
+      y = vh * (0.17 + u * 0.63);
+    } else if(t < 0.84){
+      const u = (t - 0.62) / 0.22;
+      x = vw * (0.94 - u * 0.89);
+      y = vh * (0.905 - Math.sin(u * Math.PI) * 0.035);
+    } else {
+      const u = (t - 0.84) / 0.16;
+      x = vw * (0.075 - Math.sin(u * Math.PI) * 0.018);
+      y = vh * (0.79 - u * 0.60);
+    }
+    b.homeX = clamp(x, 24, vw - 24);
+    b.homeY = clamp(y, 24, vh - 24);
+    b.homePhase = Math.random() * Math.PI * 2;
+  }
+}
+
+/* =========================================================
+   POINTER
+========================================================= */
+const pointer = { x: 0.5, y: 0.5, active: false };
+window.addEventListener("pointermove", e => {
+  pointer.x = e.clientX / Math.max(1, vw);
+  pointer.y = e.clientY / Math.max(1, vh);
+  pointer.active = true;
+}, { passive:true });
+
+/* =========================================================
+   WAKE LOCK
+========================================================= */
+let wakeLock = null;
+async function requestWakeLock(){
+  try{
+    if("wakeLock" in navigator && !wakeLock){
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    }
+  }catch(e){}
+}
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "visible") requestWakeLock();
+});
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+let glitters = [];
+let petals = [];
+
+const GOLD_COLS = ["#fffbe6", "#ffe9a8", "#ffd36e", "#ffffff", "#ffdf99", "#ffc857"];
+const PETAL_COLS = ["#ffd1e0", "#ffe4ec", "#ffb1c9", "#fff0f4", "#f8a7c0", "#ff9eb5"];
+
+function spawnGlitter(x, y, count, golden = true){
+  const cols = golden ? GOLD_COLS : ["#ffffff", "#ffd6e6", "#fff0f6"];
+  for(let i = 0; i < count; i++){
+    if(glitters.length > 900) glitters.shift();
+    const a = Math.random() * Math.PI * 2;
+    const sp = 10 + Math.random() * 46;
+    glitters.push({
+      x: x + (Math.random() - 0.5) * 10,
+      y: y + (Math.random() - 0.5) * 10,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - 10,
+      life: 1,
+      decay: 0.55 + Math.random() * 0.75,
+      size: Math.random() < 0.28 ? 4 : (Math.random() < 0.65 ? 3 : 2),
+      col: cols[Math.floor(Math.random() * cols.length)],
+      twinkle: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function spawnPetal(x, y, count){
+  for(let i = 0; i < count; i++){
+    if(petals.length > 460) petals.shift();
+    petals.push({
+      x: x + (Math.random() - 0.5) * 12,
+      y: y + (Math.random() - 0.5) * 12,
+      vx: (Math.random() - 0.5) * 28,
+      vy: 10 + Math.random() * 32,
+      life: 1,
+      decay: 0.24 + Math.random() * 0.28,
+      size: Math.random() < 0.35 ? 5 : (Math.random() < 0.7 ? 4 : 3),
+      phase: Math.random() * Math.PI * 2,
+      col: PETAL_COLS[Math.floor(Math.random() * PETAL_COLS.length)]
+    });
+  }
+}
+
+/* =========================================================
+   HEART & FINAL LAYOUT
+========================================================= */
+let heartCenterX = 0, heartCenterY = 0;
+let heartHalfW = 140;
+let heartScale = 9;
+let finalLayout = null;
+let finalRevealed = 0;
+let finalCharTimer = 0;
+let finalComplete = false;
+let finalDwellTimer = 0;
+let finalStarted = false;
+let finalLastPos = { x: 0, y: 0 };
+
+function updateHeartGeometry(){
+  heartCenterX = vw * 0.5;
+  const maxByHeight = (vh * 0.55) / 1.78;
+  heartHalfW = Math.min(vw * 0.38, 225, Math.max(90, maxByHeight));
+  heartScale = heartHalfW / 16;
+  const topExtent = 11.5 * heartScale;
+  const bottomExtent = 17 * heartScale;
+  const minY = vh * 0.10 + topExtent;
+  const maxY = vh * 0.66 - 28 - bottomExtent;
+  heartCenterY = Math.max(minY, Math.min(maxY, vh * 0.31));
+}
+
+function heartPoint(t){
+  const hx = 16 * Math.pow(Math.sin(t), 3);
+  const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+  return {
+    x: heartCenterX + hx * heartScale,
+    y: heartCenterY + hy * heartScale
+  };
+}
+
+function buildFinalLayout(){
+  const text = "I'm sorry pukuu ❤️";
+  let fontSize = Math.max(30, Math.min(56, heartHalfW * 0.34));
+  const maxW = heartHalfW * 1.44;
+  tctx.font = `400 ${fontSize}px ${FINAL_FONT}`;
+  let tw = tctx.measureText(text).width;
+  if(tw > maxW){
+    fontSize = Math.max(20, fontSize * (maxW / tw));
+    tctx.font = `400 ${fontSize}px ${FINAL_FONT}`;
+    tw = tctx.measureText(text).width;
+  }
+  const x0 = heartCenterX - tw * 0.5;
+  const y0 = heartCenterY + heartHalfW * 0.16 + fontSize * 0.32;
+
+  const chars = [];
+  let x = x0;
+  for(const ch of splitChars(text)){
+    const w = tctx.measureText(ch).width;
+    chars.push({ ch, x, y:y0, w });
+    x += w;
+  }
+  finalLayout = { text, chars, fontSize, x0, y0, width:tw };
+}
+
+/* =========================================================
+   STATE
+========================================================= */
+let state = "intro";
+let stateTime = 0;
+let totalTime = 0;
+let lastNow = performance.now();
+
+const ARRIVE_DURATION = 10.0;
+const TO_SKY_DURATION = 1.2;
+const SHIFT_DURATION = 4.0;
+const PAGE_DWELL = 3.0;
+
+let shiftFromCamX = 0;
+let shiftToCamX = 0;
+let fontsReady = false;
+
+document.fonts.ready.then(() => {
+  fontsReady = true;
+  if(state === "writing") buildPagesForViewport();
+  if(state === "final" || state === "done") buildFinalLayout();
+});
+
+/* =========================================================
+   INTRO BACKGROUND
+========================================================= */
+let introCanvas = null;
+function buildIntroBg(){
+  const { c, g } = makeCanvas(vw, vh);
+  const grd = g.createLinearGradient(0, 0, 0, vh);
+  grd.addColorStop(0, "#1b0a2a");
+  grd.addColorStop(0.45, "#3a153b");
+  grd.addColorStop(0.78, "#6b294d");
+  grd.addColorStop(1, "#3a1630");
+  g.fillStyle = grd;
+  g.fillRect(0, 0, vw, vh);
+  for(let i = 0; i < Math.round(vw * vh / 1400); i++){
+    const x = Math.floor(Math.random() * vw / 4) * 4;
+    const y = Math.floor(Math.random() * vh / 4) * 4;
+    g.fillStyle = Math.random() < 0.5 ? "rgba(255,200,220,0.035)" : "rgba(20,4,20,0.06)";
+    g.fillRect(x, y, 4, 4);
+  }
+  introCanvas = c;
+}
+
+/* =========================================================
+   RESIZE
+========================================================= */
+let resizeTimer = null;
+
+function resizeNow(){
+  vw = window.innerWidth;
+  vh = window.innerHeight;
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  stage.width = Math.round(vw * dpr);
+  stage.height = Math.round(vh * dpr);
+  stage.style.width = vw + "px";
+  stage.style.height = vh + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+
+  textCanvas.width = Math.round(vw * dpr);
+  textCanvas.height = Math.round(vh * dpr);
+  textCanvas.style.width = vw + "px";
+  textCanvas.style.height = vh + "px";
+  tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  buildIntroBg();
+  buildFlowerWorld();
+  buildSky();
+  buildSkyWorld();
+  buildEndingSky();
+  updateHeartGeometry();
+  buildHighland();
+  initEndingClouds();
+  initSkyDust();
+
+  if(!butterflies.length){
+    initButterflies();
+  } else {
+    butterflies.forEach((b, i) => { b.scale = pickButterflyScale(i); });
+  }
+
+  if(state === "arrive"){
+    buildArrival();
+    initButterflyArrival(true);
+  }
+
+  if(state === "writing"){
+    buildPagesForViewport();
+    skyCamX = pageIndex * skyStep;
+    assignWritingHomes();
+  }
+
+  if(state === "shift"){
+    skyCamX = pageIndex * skyStep;
+    shiftFromCamX = skyCamX;
+    shiftToCamX = (pageIndex + 1) * skyStep;
+  }
+
+  if(state === "ending" || state === "final" || state === "done"){
+    updateHeartGeometry();
+    buildFinalLayout();
+    const maxF = finalLayout ? finalLayout.chars.length : 0;
+    finalRevealed = Math.min(finalRevealed, maxF);
+  }
+}
+
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(resizeNow, 150);
+}, { passive:true });
+
+/* =========================================================
+   AUDIO
+   FIX: no preventDefault on pointerdown, multiple gesture events,
+   persistent retry until playback actually succeeds.
+========================================================= */
+let audioStarted = false;
+let audioAttempting = false;
+let audioErrorShown = false;
+
+function tryStartAudio(){
+  if(audioStarted || audioAttempting) return;
+  audioAttempting = true;
+  try {
+    const p = audio.play();
+    if(p && p.then){
+      p.then(() => {
+        audioStarted = true;
+        audioAttempting = false;
+        statusEl.textContent = "made with love, pixel by pixel";
+      }).catch(() => {
+        audioAttempting = false;
+        if(!audioErrorShown){
+          audioErrorShown = true;
+          statusEl.textContent = "tap once anywhere to start the song";
+        }
+      });
+    } else {
+      audioStarted = true;
+      audioAttempting = false;
+    }
+  } catch(e){
+    audioAttempting = false;
+  }
+}
+
+function playAudioWithRetry(){
+  tryStartAudio();
+}
+
+audio.addEventListener("error", () => {
+  statusEl.textContent = "song not found — make sure sorrypuks.mp3 is next to index.html";
+});
+
+["click", "touchend", "pointerup", "pointerdown", "keydown", "canplay", "loadeddata"].forEach(ev => {
+  document.addEventListener(ev, () => {
+    if(!audioStarted && state !== "intro"){
+      tryStartAudio();
+    }
+  }, { passive: true });
+});
+
+/* =========================================================
+   FLOW
+========================================================= */
+function startExperience(){
+  if(state !== "intro") return;
+  introOverlay.classList.add("hide");
+  state = "arrive";
+  stateTime = 0;
+  flowerPanTime = 0;
+  lastNow = performance.now();
+  buildArrival();
+  initButterflyArrival(true);
+  requestWakeLock();
+  spawnGlitter(vw * 0.5, vh * 0.5, 26, true);
+  // Try audio immediately on the same gesture that started the experience.
+  playAudioWithRetry();
+}
+
+introOverlay.addEventListener("click", startExperience);
+introOverlay.addEventListener("pointerdown", startExperience);
+
+introOverlay.addEventListener("keydown", e => {
+  if(e.key === "Enter" || e.key === " "){
+    e.preventDefault();
+    startExperience();
+  }
+});
+
+function startWriting(){
+  state = "writing";
+  stateTime = 0;
+  pageIndex = 0;
+  pageRevealed = 0;
+  pageCharTimer = 0;
+  pageComplete = false;
+  pageDwellTimer = 0;
+  skyCamX = 0;
+  buildPagesForViewport();
+  assignWritingHomes();
+  const page = pages[0];
+  if(page){
+    lastCharPos = { x: page.blockX, y: page.startY + page.fontSize };
+  }
+  updateHint();
+}
+
+function startShift(){
+  state = "shift";
+  stateTime = 0;
+  shiftFromCamX = skyCamX;
+  shiftToCamX = (pageIndex + 1) * skyStep;
+  butterflies.forEach(b => {
+    b.shiftSpeed = (vw * 1.35 / SHIFT_DURATION) * (0.85 + Math.random() * 0.3);
+    b.shiftPhase = Math.random() * Math.PI * 2;
+  });
+  spawnGlitter(vw * 0.5, vh * 0.5, 20, true);
+  updateHint();
+}
+
+function startEnding(){
+  state = "ending";
+  stateTime = 0;
+  finalStarted = false;
+  finalLayout = null;
+  finalRevealed = 0;
+  finalCharTimer = 0;
+  finalComplete = false;
+  finalDwellTimer = 0;
+  updateHeartGeometry();
+  buildFinalLayout();
+  initEndingClouds();
+  endingPetalTimer = 0;
+  butterflies.forEach((b, i) => {
+    b.heartT = (i / BF_COUNT) * Math.PI * 2 + 0.05;
+  });
+  tctx.clearRect(0, 0, vw, vh);
+  updateHint();
+  spawnGlitter(vw * 0.5, vh * 0.34, 28, true);
+}
+
+function startFinal(){
+  finalStarted = true;
+  state = "final";
+  stateTime = 0;
+  finalRevealed = 0;
+  finalCharTimer = 0;
+  finalComplete = false;
+  finalDwellTimer = 0;
+  updateHeartGeometry();
+  buildFinalLayout();
+  if(finalLayout && finalLayout.chars.length){
+    const c = finalLayout.chars[0];
+    finalLastPos = { x: c.x + c.w, y: c.y };
+  }
+  updateHint();
+}
+
+function resetExperience(){
+  replayBtn.classList.remove("show");
+  state = "arrive";
+  stateTime = 0;
+  flowerPanTime = 0;
+  lastNow = performance.now();
+
+  pageIndex = 0;
+  pageRevealed = 0;
+  pageCharTimer = 0;
+  pageComplete = false;
+  pageDwellTimer = 0;
+
+  finalRevealed = 0;
+  finalCharTimer = 0;
+  finalComplete = false;
+  finalDwellTimer = 0;
+  finalStarted = false;
+  finalLayout = null;
+  skyCamX = 0;
+
+  endingBackClouds = [];
+  endingFrontClouds = [];
+  glitters = [];
+  petals = [];
+  tctx.clearRect(0, 0, vw, vh);
+
+  initButterflies();
+  buildArrival();
+  initButterflyArrival(true);
+  updateHint();
+  playAudioWithRetry();
+  requestWakeLock();
+  spawnGlitter(vw * 0.5, vh * 0.5, 26, true);
+}
+
+replayBtn.addEventListener("pointerdown", e => e.stopPropagation());
+replayBtn.addEventListener("click", resetExperience);
+
+/* =========================================================
+   WRITING UPDATES
+========================================================= */
+function charDelayFor(c){
+  if(c.pause || c.ch === "\n") return 440;
+  if(".,!?".includes(c.ch)) return 280;
+  if(",;:".includes(c.ch)) return 170;
+  return 58;
+}
+
+function revealPageChar(c, page){
+  if(c.pause || c.ch === "\n") return;
+  if(c.ch.trim() === "") return;
+  lastCharPos.x = c.x + c.w;
+  lastCharPos.y = c.y;
+  const gx = c.x + c.w * 0.5;
+  const gy = c.y - page.fontSize * 0.32;
+  spawnGlitter(gx, gy, 2, true);
+  if(pageRevealed % 6 === 0) spawnPetal(gx, c.y, 1);
+}
+
+function updateWriting(dt){
+  const page = pages[pageIndex];
+  if(!page) return;
+
+  if(!pageComplete){
+    pageCharTimer += dt * 1000;
+    let safety = 0;
+    while(pageRevealed < page.chars.length && safety++ < 30){
+      const c = page.chars[pageRevealed];
+      const delay = charDelayFor(c);
+      if(pageCharTimer < delay) break;
+      pageCharTimer -= delay;
+      pageRevealed++;
+      revealPageChar(c, page);
+    }
+    if(pageRevealed >= page.chars.length){
+      pageComplete = true;
+      pageDwellTimer = 0;
+      spawnGlitter(lastCharPos.x, lastCharPos.y - 8, 14, true);
+      updateHint();
+    }
+  } else {
+    pageDwellTimer += dt;
+    if(pageDwellTimer >= PAGE_DWELL){
+      advanceAfterPage();
+    }
+  }
+}
+
+function advanceAfterPage(){
+  if(pageIndex < pages.length - 1){
+    startShift();
+  } else {
+    startEnding();
+  }
+}
+
+function updateFinalTyping(dt){
+  if(finalComplete) return;
+  const layout = finalLayout;
+  if(!layout) return;
+
+  finalCharTimer += dt * 1000;
+  let safety = 0;
+  while(finalRevealed < layout.chars.length && safety++ < 10){
+    const delay = 94 + ((finalRevealed * 13) % 17);
+    if(finalCharTimer < delay) break;
+    finalCharTimer -= delay;
+    const c = layout.chars[finalRevealed];
+    finalRevealed++;
+    if(c.ch.trim() !== ""){
+      finalLastPos.x = c.x + c.w;
+      finalLastPos.y = c.y;
+      spawnGlitter(c.x + c.w * 0.5, c.y - layout.fontSize * 0.3, 4, true);
+      if(finalRevealed % 2 === 0) spawnPetal(c.x + c.w * 0.5, c.y, 2);
+    }
+  }
+
+  if(finalRevealed >= layout.chars.length){
+    finalComplete = true;
+    state = "done";
+    spawnGlitter(heartCenterX, heartCenterY, 50, true);
+    spawnPetal(heartCenterX, heartCenterY, 30);
+    replayBtn.classList.add("show");
+    statusEl.textContent = "always yours, my pukuuu ♡";
+    updateHint();
+  }
+}
+
+function updateHint(){
+  if(state === "shift"){
+    hintEl.style.opacity = "0.75";
+    hintEl.textContent = "flying to another part of our sky...";
+  } else {
+    hintEl.style.opacity = "0";
+    hintEl.textContent = "";
+  }
+}
+
+/* =========================================================
+   GLOBAL TAP (NO SKIPPING / NO SHIFTING)
+========================================================= */
+window.addEventListener("pointerdown", e => {
+  pointer.x = e.clientX / Math.max(1, vw);
+  pointer.y = e.clientY / Math.max(1, vh);
+  pointer.active = true;
+
+  if(state === "intro") return;
+
+  requestWakeLock();
+  spawnGlitter(e.clientX, e.clientY, 9, true);
+}, { passive:true });
+
+/* =========================================================
+   DRAWING: BACKGROUNDS
+========================================================= */
+function drawArrivalScene(dt){
+  ctx.fillStyle = "#24101e";
+  ctx.fillRect(0, 0, vw, vh);
+
+  const p = Math.min(1, stateTime / ARRIVE_DURATION);
+
+  for(const t of arriveTiles){
+    const localRaw = (p - t.delay) / t.dur;
+    if(localRaw <= 0) continue;
+    const local = easeOutCubic(localRaw);
+    const cx = lerp(t.startX, t.tx + t.size / 2, local);
+    const cy = lerp(t.startY, t.ty + t.size / 2, local);
+    const sc = lerp(t.startScale, 1, local);
+    const dw = Math.max(2, Math.round(t.size * sc));
+    const dh = Math.max(2, Math.round(t.size * sc));
+    ctx.drawImage(
+      flowerWorld,
+      t.sx, t.sy, t.size, t.size,
+      Math.round(cx - dw / 2), Math.round(cy - dh / 2), dw, dh
+    );
+  }
+
+  for(const f of foregroundFlowers){
+    const localRaw = (p - f.arriveDelay) / f.arriveDur;
+    if(localRaw <= 0) continue;
+    const local = easeOutCubic(localRaw);
+    const tgtX = f.x + Math.sin(totalTime * 0.85 + f.phase) * f.bob;
+    const tgtY = f.y + Math.cos(totalTime * 0.72 + f.phase) * f.bob;
+    const x = lerp(f.arriveStartX, tgtX, local);
+    const y = lerp(f.arriveStartY, tgtY, local);
+    const sc = f.scale * lerp(0.35, 1, local);
+    const w = Math.max(4, Math.round(32 * sc));
+    ctx.drawImage(f.spr, Math.round(x - w / 2), Math.round(y - w / 2), w, w);
+  }
+}
+
+function drawFlowerWorldAndForeground(dt, updateForeground){
+  const maxX = Math.max(0, worldW - vw);
+  const maxY = Math.max(0, worldH - vh);
+  const panPeriod = 8.0;
+  const px = maxX * (0.5 - 0.5 * Math.cos((flowerPanTime * Math.PI * 2) / panPeriod));
+  const py = maxY * (0.5 - 0.5 * Math.cos(flowerPanTime * 0.55));
+  const allowPointer = pointer.active && state !== "toSky";
+  const pointerOffX = allowPointer ? (pointer.x - 0.5) * vw * 0.08 : 0;
+  const pointerOffY = allowPointer ? (pointer.y - 0.5) * vh * 0.05 : 0;
+  camX = Math.round(Math.max(0, Math.min(maxX, px + pointerOffX)));
+  camY = Math.round(Math.max(0, Math.min(maxY, py + pointerOffY)));
+
+  if(flowerWorld){
+    ctx.drawImage(flowerWorld, camX, camY, vw, vh, 0, 0, vw, vh);
+  }
+
+  for(const f of foregroundFlowers){
+    if(updateForeground){
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      if(f.x < -100) f.x = worldW + 80;
+      if(f.x > worldW + 100) f.x = -80;
+      if(f.y < -100) f.y = worldH + 80;
+      if(f.y > worldH + 100) f.y = -80;
+    }
+
+    const sx = f.x - camX + Math.sin(totalTime * 0.85 + f.phase) * f.bob;
+    const sy = f.y - camY + Math.cos(totalTime * 0.72 + f.phase) * f.bob;
+    if(sx < -160 || sx > vw + 160 || sy < -160 || sy > vh + 160) continue;
+
+    const w = 32 * f.scale;
+    ctx.drawImage(f.spr, Math.round(sx - w / 2), Math.round(sy - w / 2), w, w);
+  }
+}
+
+function drawStarsSky(){
+  const left = skyCamX - 14;
+  const right = skyCamX + vw + 14;
+  for(const st of stars){
+    if(st.x < left || st.x > right) continue;
+    const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(totalTime * st.speed + st.phase));
+    if(tw < 0.24) continue;
+    const x = Math.round(st.x - skyCamX);
+    const y = Math.round(st.y);
+    const s = st.size;
+    ctx.save();
+    ctx.globalAlpha = tw;
+    ctx.fillStyle = st.col;
+    if(st.kind === 0){
+      ctx.fillRect(x, y, s, s);
+    } else if(st.kind === 1){
+      ctx.fillRect(x - s, y, s * 2 + 1, s);
+      ctx.fillRect(x, y - s, s, s * 2 + 1);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x, y, s, s);
+    } else {
+      ctx.fillRect(x - s, y, s * 2 + 1, s);
+      ctx.fillRect(x, y - s, s, s * 2 + 1);
+      ctx.fillRect(x - Math.floor(s / 2), y - Math.floor(s / 2), s + 1, s + 1);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x - 1, y - 1, 2, 2);
+    }
+    ctx.restore();
+  }
+}
+
+function drawSkyClouds(dt){
+  for(const c of clouds){
+    c.x += c.speed * dt;
+    if(c.x > skyWorldW + c.spr.width + 80) c.x = -c.spr.width - 80;
+    const sx = c.x - skyCamX;
+    if(sx < -c.spr.width - 12 || sx > vw + 12) continue;
+    const yOff = Math.sin(totalTime * 0.45 + c.bobPhase) * 3;
+    ctx.save();
+    ctx.globalAlpha = c.alpha;
+    ctx.drawImage(c.spr, Math.round(sx), Math.round(c.y + yOff));
+    ctx.restore();
+  }
+}
+
+function drawShootingStars(dt){
+  shootTimer -= dt;
+  if(shootTimer <= 0){
+    shootTimer = 1.6 + Math.random() * 2.2;
+    const fromLeft = Math.random() < 0.5;
+    shootingStars.push({
+      x: fromLeft ? -20 : vw + 20,
+      y: vh * (0.06 + Math.random() * 0.32),
+      vx: fromLeft ? (200 + Math.random() * 140) : -(200 + Math.random() * 140),
+      vy: 80 + Math.random() * 80,
+      life: 1,
+      decay: 0.55
+    });
+  }
+  for(let i = shootingStars.length - 1; i >= 0; i--){
+    const s = shootingStars[i];
+    s.life -= dt * s.decay;
+    if(s.life <= 0){
+      shootingStars.splice(i, 1);
+      continue;
+    }
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+
+    const len = 7;
+    const mag = Math.hypot(s.vx, s.vy) || 1;
+    const nx = s.vx / mag, ny = s.vy / mag;
+
+    ctx.save();
+    for(let k = 0; k < len; k++){
+      ctx.globalAlpha = Math.max(0, s.life * (1 - k / len) * 0.95);
+      ctx.fillStyle = k === 0 ? "#ffffff" : (k < 3 ? "#fff3c2" : "#ffd48a");
+      const size = k === 0 ? 4 : (k < 3 ? 3 : 2);
+      ctx.fillRect(Math.round(s.x - nx * k * 9), Math.round(s.y - ny * k * 9), size, size);
+    }
+    ctx.restore();
+  }
+}
+
+function drawSkyDust(dt){
+  for(const d of skyDust){
+    d.x += d.vx * dt;
+    d.y += d.vy * dt;
+    if(d.y < -10){ d.y = vh + 10; d.x = Math.random() * vw; }
+    if(d.x < -10) d.x = vw + 10;
+    if(d.x > vw + 10) d.x = -10;
+    const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(totalTime * d.speed + d.phase));
+    if(tw < 0.22) continue;
+    ctx.save();
+    ctx.globalAlpha = tw * 0.9;
+    ctx.fillStyle = d.col;
+    ctx.fillRect(Math.round(d.x), Math.round(d.y), d.size, d.size);
+    ctx.restore();
+  }
+}
+
+function drawSkyObjects(dt){
+  for(const c of skyCelestials){
+    const sx = c.x - skyCamX;
+    if(sx < -140 || sx > vw + 140) continue;
+    const yOff = Math.sin(totalTime * 0.5 + c.bob) * 5;
+    const sc = c.scale || 1;
+    const sw = Math.round(c.spr.width * sc);
+    const sh = Math.round(c.spr.height * sc);
+    if(c.isMoon){
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = "#fff2c0";
+      ctx.fillRect(Math.round(sx - 6), Math.round(c.y + yOff - 6), sw + 12, sh + 12);
+      ctx.globalAlpha = 0.96;
+      ctx.drawImage(c.spr, Math.round(sx), Math.round(c.y + yOff), sw, sh);
+      ctx.restore();
+    } else {
+      ctx.save();
+      ctx.globalAlpha = 0.92;
+      ctx.drawImage(c.spr, Math.round(sx), Math.round(c.y + yOff), sw, sh);
+      ctx.restore();
+    }
+  }
+
+  for(const l of skyLanterns){
+    l.y -= l.speed * dt;
+    l.wob += dt;
+    if(l.y < -40){
+      l.y = vh + 30;
+      l.x = Math.random() * skyWorldW;
+    }
+    const sx = l.x - skyCamX + Math.sin(l.wob * 1.3) * 10;
+    if(sx < -40 || sx > vw + 40) continue;
+    ctx.save();
+    ctx.globalAlpha = l.alpha;
+    ctx.drawImage(l.spr, Math.round(sx), Math.round(l.y));
+    ctx.restore();
+  }
+
+  for(const h of skyHearts){
+    h.y -= h.speed * dt;
+    h.wob += dt;
+    if(h.y < -30){
+      h.y = vh + 20;
+      h.x = Math.random() * skyWorldW;
+    }
+    const sx = h.x - skyCamX + Math.sin(h.wob * 1.2) * 14;
+    if(sx < -30 || sx > vw + 30) continue;
+    ctx.save();
+    ctx.globalAlpha = h.alpha;
+    ctx.drawImage(h.spr, Math.round(sx), Math.round(h.y));
+    ctx.restore();
+  }
+
+  drawSkyDust(dt);
+  drawShootingStars(dt);
+}
+
+function drawSkyScene(dt){
+  if(skyCanvas) ctx.drawImage(skyCanvas, 0, 0, vw, vh);
+  drawStarsSky();
+  drawSkyClouds(dt);
+  drawSkyObjects(dt);
+}
+
+function drawEndingScene(dt){
+  if(endingSkyCanvas) ctx.drawImage(endingSkyCanvas, 0, 0, vw, vh);
+
+  const hillAlpha = state === "ending" ? Math.min(1, stateTime / 0.85) : 1;
+
+  for(const c of endingBackClouds){
+    c.x += c.speed * dt;
+    if(c.x > vw + 40) c.x = -c.spr.width - 20;
+    if(hillAlpha > 0.01){
+      const yOff = Math.sin(totalTime * 0.45 + c.bobPhase) * 3;
+      ctx.save();
+      ctx.globalAlpha = hillAlpha * c.alpha;
+      ctx.drawImage(c.spr, Math.round(c.x), Math.round(c.y + yOff));
+      ctx.restore();
+    }
+  }
+
+  if(highlandCanvas){
+    ctx.save();
+    ctx.globalAlpha = hillAlpha;
+    ctx.drawImage(highlandCanvas, 0, 0, vw, vh);
+    ctx.restore();
+  }
+
+  for(const c of endingFrontClouds){
+    c.x += c.speed * dt;
+    if(c.x > vw + 50) c.x = -c.spr.width - 25;
+    if(hillAlpha > 0.01){
+      const yOff = Math.sin(totalTime * 0.5 + c.bobPhase) * 3;
+      ctx.save();
+      ctx.globalAlpha = hillAlpha * c.alpha;
+      ctx.drawImage(c.spr, Math.round(c.x), Math.round(c.y + yOff));
+      ctx.restore();
+    }
+  }
+
+  endingPetalTimer += dt;
+  if(endingPetalTimer > 0.35){
+    endingPetalTimer = 0;
+    spawnPetal(Math.random() * vw, -12, 1);
+  }
+}
+
+/* =========================================================
+   DRAWING: BUTTERFLIES
+========================================================= */
+function updateAndDrawButterflies(dt){
+  const inEndingScene = (state === "ending" || state === "final" || state === "done");
+
+  for(const b of butterflies){
+    if(state === "arrive"){
+      const p = Math.min(1, stateTime / ARRIVE_DURATION);
+      const localRaw = (p - b.arriveDelay) / b.arriveDur;
+      const local = easeOutCubic(localRaw);
+      const prevX = b.x;
+      const wobX = (1 - local) * Math.sin(totalTime * 4 + b.phase) * 28;
+      const wobY = (1 - local) * Math.cos(totalTime * 3.5 + b.phase) * 20;
+      b.x = lerp(b.arriveStartX, b.arriveTX, local) + wobX;
+      b.y = lerp(b.arriveStartY, b.arriveTY, local) + wobY;
+      b.vx = (b.x - prevX) / Math.max(0.001, dt);
+      if(local < 1){
+        b.dir = (b.arriveTX < b.arriveStartX) ? -1 : 1;
+      } else {
+        b.dir = b.vx < -1 ? -1 : (b.vx > 1 ? 1 : b.dir);
+      }
+    } else if(state === "shift"){
+      const spd = b.shiftSpeed || (vw * 1.35 / SHIFT_DURATION);
+      b.x += spd * dt;
+      b.y += Math.sin(totalTime * 2.6 + b.shiftPhase) * 26 * dt;
+      if(b.y < 34) b.y = 34;
+      if(b.y > vh - 44) b.y = vh - 44;
+      const wrapLimit = vw + 46 + (b.id % 3) * 36;
+      if(b.x > wrapLimit) b.x = -60 - (b.id % 5) * 40;
+      b.dir = 1;
+    } else if(inEndingScene){
+      const isWriter = b.id === 0;
+      let targetX, targetY;
+      if(isWriter && (state === "final" || (state === "done" && finalLayout))){
+        const tx = (state === "done" || finalRevealed > 0) ? finalLastPos.x : (finalLayout ? finalLayout.x0 + 20 : heartCenterX);
+        const ty = (state === "done" || finalRevealed > 0) ? finalLastPos.y - 10 : heartCenterY;
+        targetX = tx + Math.sin(totalTime * 6.2 + b.phase) * 4.5;
+        targetY = ty + Math.cos(totalTime * 5.1 + b.phase) * 3.5;
+      } else {
+        const hp = heartPoint(b.heartT);
+        targetX = hp.x + Math.sin(totalTime * 3.0 + b.phase) * 4.5;
+        targetY = hp.y + Math.cos(totalTime * 2.4 + b.phase) * 3.5;
+      }
+      const prevX = b.x;
+      const k = state === "ending" ? 4.2 : 6.2;
+      b.x += (targetX - b.x) * Math.min(1, dt * k);
+      b.y += (targetY - b.y) * Math.min(1, dt * k);
+      b.vx = (b.x - prevX) / Math.max(0.001, dt);
+      b.dir = b.vx < -2 ? -1 : (b.vx > 2 ? 1 : b.dir);
+    } else if(state === "writing"){
+      if(b.id === 0){
+        const hoverX = Math.sin(totalTime * 7 + b.phase) * 4.5;
+        const hoverY = Math.cos(totalTime * 6 + b.phase) * 3.5;
+        const tx = lastCharPos.x + 8 + hoverX;
+        const ty = lastCharPos.y - 10 + hoverY;
+        const prevX = b.x;
+        b.x += (tx - b.x) * Math.min(1, dt * 6.5);
+        b.y += (ty - b.y) * Math.min(1, dt * 6.5);
+        b.vx = (b.x - prevX) / Math.max(0.001, dt);
+        b.dir = b.vx < -2 ? -1 : (b.vx > 2 ? 1 : b.dir);
+      } else {
+        const tx = b.homeX + Math.sin(totalTime * 1.15 + b.homePhase) * 16;
+        const ty = b.homeY + Math.cos(totalTime * 0.95 + b.homePhase) * 9;
+        const prevX = b.x;
+        b.x += (tx - b.x) * Math.min(1, dt * 2.4);
+        b.y += (ty - b.y) * Math.min(1, dt * 2.4);
+        b.vx = (b.x - prevX) / Math.max(0.001, dt);
+        b.dir = b.vx < -1 ? -1 : (b.vx > 1 ? 1 : b.dir);
+      }
+    } else {
+      b.phase += dt * (2.2 + b.flapSpeed * 0.12);
+      let ax = Math.cos(b.phase * 1.1 + b.id) * 48;
+      let ay = Math.sin(b.phase * 0.9 + b.id * 2) * 38;
+      if(pointer.active){
+        const px = pointer.x * vw;
+        const py = pointer.y * vh;
+        const dx = px - b.x;
+        const dy = py - b.y;
+        const d = Math.hypot(dx, dy) + 0.001;
+        if(d < 210){
+          const force = (1 - d / 210) * 36;
+          ax += (dx / d) * force;
+          ay += (dy / d) * force;
+        }
+      }
+      b.vx += ax * dt;
+      b.vy += ay * dt;
+      b.vx *= 0.985;
+      b.vy *= 0.985;
+      const sp = Math.hypot(b.vx, b.vy);
+      const maxSp = 130;
+      if(sp > maxSp){
+        b.vx = (b.vx / sp) * maxSp;
+        b.vy = (b.vy / sp) * maxSp;
+      }
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      const pad = 26;
+      if(b.x < pad){ b.x = pad; b.vx = Math.abs(b.vx); }
+      if(b.x > vw - pad){ b.x = vw - pad; b.vx = -Math.abs(b.vx); }
+      if(b.y < pad){ b.y = pad; b.vy = Math.abs(b.vy); }
+      if(b.y > vh - pad){ b.y = vh - pad; b.vy = -Math.abs(b.vy); }
+      b.dir = b.vx < -1 ? -1 : (b.vx > 1 ? 1 : b.dir);
+    }
+
+    b.trailTimer += dt;
+    const interval = state === "shift" ? 0.032 : b.trailInterval;
+    if(b.trailTimer >= interval){
+      b.trailTimer = 0;
+      const count = state === "shift" ? 2 : 1;
+      spawnGlitter(b.x + (Math.random() - 0.5) * 8, b.y + (Math.random() - 0.5) * 8, count, true);
+      if(state !== "arrive" && Math.random() < 0.12) spawnPetal(b.x, b.y + 8, 1);
+    }
+
+    const frames = butterflySprites[b.pal];
+    const fIdx = Math.floor((totalTime * b.flapSpeed + b.phase * 2) % 2);
+    const spr = frames[fIdx ? 1 : 0];
+    const w = Math.max(6, Math.round(spr.width * b.scale));
+    const h = Math.max(5, Math.round(spr.height * b.scale));
+
+    ctx.save();
+    ctx.globalAlpha = 0.2;
+    ctx.fillStyle = "#fff1c4";
+    ctx.fillRect(Math.round(b.x - w * 0.34), Math.round(b.y - h * 0.26), Math.round(w * 0.68), Math.round(h * 0.52));
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(Math.round(b.x), Math.round(b.y));
+    ctx.scale(b.dir < 0 ? -1 : 1, 1);
+    ctx.drawImage(spr, Math.round(-w / 2), Math.round(-h / 2), w, h);
+    ctx.restore();
+  }
+}
+
+/* =========================================================
+   DRAWING: PARTICLES
+========================================================= */
+function updateAndDrawParticles(dt){
+  for(let i = petals.length - 1; i >= 0; i--){
+    const p = petals[i];
+    p.life -= dt * p.decay;
+    if(p.life <= 0){ petals.splice(i, 1); continue; }
+    p.x += p.vx * dt + Math.sin(p.life * 6 + p.phase) * 14 * dt;
+    p.y += p.vy * dt;
+    const s = p.size;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, p.life * 1.3);
+    ctx.fillStyle = p.col;
+    ctx.fillRect(Math.round(p.x - s / 2), Math.round(p.y - s / 2), s, s + 1);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(Math.round(p.x - s / 4), Math.round(p.y - s / 4), Math.max(1, Math.floor(s / 2)), Math.max(1, Math.floor(s / 2)));
+    ctx.restore();
+  }
+
+  for(let i = glitters.length - 1; i >= 0; i--){
+    const g = glitters[i];
+    g.life -= dt * g.decay;
+    if(g.life <= 0){ glitters.splice(i, 1); continue; }
+    g.x += g.vx * dt;
+    g.y += g.vy * dt;
+    g.vy += 14 * dt;
+    g.vx *= 0.982;
+    g.vy *= 0.982;
+
+    const tw = 0.62 + 0.38 * Math.sin(totalTime * 12 + g.twinkle);
+    const alpha = Math.min(1, g.life * 1.4) * tw;
+    const s = g.size;
+    const rx = Math.round(g.x), ry = Math.round(g.y);
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = g.col;
+    ctx.fillRect(rx - Math.floor(s / 2), ry - Math.floor(s / 2), s, s);
+    if(s >= 3){
+      ctx.fillRect(rx - s, ry, s * 2 + 1, Math.max(1, Math.floor(s / 2)));
+      ctx.fillRect(rx, ry - s, Math.max(1, Math.floor(s / 2)), s * 2 + 1);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(rx - 1, ry - 1, 2, 2);
+    }
+    ctx.restore();
+  }
+}
+
+/* =========================================================
+   DRAWING: OUTLINED TEXT
+========================================================= */
+function drawCharsOutlined(context, chars, count, fontSize, font, fillColor, strokeColor, lineWidth){
+  context.save();
+  context.font = `400 ${fontSize}px ${font}`;
+  context.textBaseline = "alphabetic";
+  context.textAlign = "left";
+  context.lineJoin = "round";
+  context.lineCap = "round";
+  context.miterLimit = 2;
+
+  context.lineWidth = lineWidth;
+  context.strokeStyle = strokeColor;
+  context.shadowColor = "rgba(4,1,6,0.55)";
+  context.shadowBlur = 5;
+  context.shadowOffsetY = 2;
+  for(let i = 0; i < count && i < chars.length; i++){
+    const c = chars[i];
+    if(!c || c.pause || c.ch === "\n") continue;
+    if(isEmojiChar(c.ch)) continue;
+    context.strokeText(c.ch, c.x, c.y);
+  }
+
+  context.shadowBlur = 0;
+  context.shadowOffsetY = 0;
+  for(let i = 0; i < count && i < chars.length; i++){
+    const c = chars[i];
+    if(!c || c.pause || c.ch === "\n") continue;
+    if(isEmojiChar(c.ch)){
+      context.fillStyle = "#ff4d6d";
+    } else {
+      context.fillStyle = fillColor;
+    }
+    context.fillText(c.ch, c.x, c.y);
+  }
+  context.restore();
+}
+
+function drawPageText(){
+  const page = pages[pageIndex];
+  if(!page) return;
+
+  const fillCol = "#fffdf8";
+  const strokeCol = "#12030c";
+  const lw = Math.max(3.4, page.fontSize * 0.15);
+
+  drawCharsOutlined(tctx, page.chars, pageRevealed, page.fontSize, PAGE_FONT, fillCol, strokeCol, lw);
+
+  if(!pageComplete){
+    const cx = Math.round(lastCharPos.x + 3);
+    const cy = Math.round(lastCharPos.y - page.fontSize * 0.35);
+    tctx.fillStyle = "#12030c";
+    tctx.fillRect(cx - 6, cy - 2, 13, 4);
+    tctx.fillRect(cx - 2, cy - 6, 4, 13);
+    tctx.fillStyle = "#ffe7a0";
+    tctx.fillRect(cx - 4, cy, 9, 2);
+    tctx.fillRect(cx, cy - 4, 2, 9);
+    tctx.fillStyle = "#ffffff";
+    tctx.fillRect(cx, cy, 2, 2);
+  }
+
+  const n = pages.length;
+  const spacing = 14;
+  const startX = vw / 2 - ((n - 1) * spacing) / 2;
+  const y = vh - 50;
+  for(let i = 0; i < n; i++){
+    const active = i === pageIndex;
+    const done = i < pageIndex;
+    const s = active ? 6 : 4;
+    tctx.fillStyle = active ? "#ffe7a0" : (done ? "#ff9dbb" : "rgba(255,235,245,0.32)");
+    tctx.fillRect(Math.round(startX + i * spacing - s / 2), Math.round(y - s / 2), s, s);
+    if(active){
+      tctx.fillStyle = "#ffffff";
+      tctx.fillRect(Math.round(startX + i * spacing - 1), Math.round(y - 1), 2, 2);
+    }
+  }
+}
+
+function drawFinalText(){
+  if(!finalLayout) return;
+  const { chars, fontSize } = finalLayout;
+
+  const fillCol = "#fffdf2";
+  const strokeCol = "#12030c";
+  const lw = Math.max(4.2, fontSize * 0.14);
+
+  drawCharsOutlined(tctx, chars, finalRevealed, fontSize, FINAL_FONT, fillCol, strokeCol, lw);
+
+  if(!finalComplete && finalRevealed > 0){
+    const cx = Math.round(finalLastPos.x + 4);
+    const cy = Math.round(finalLastPos.y - fontSize * 0.34);
+    tctx.fillStyle = "#12030c";
+    tctx.fillRect(cx - 7, cy - 2, 15, 4);
+    tctx.fillRect(cx - 2, cy - 7, 4, 15);
+    tctx.fillStyle = "#ffe7a0";
+    tctx.fillRect(cx - 5, cy, 11, 2);
+    tctx.fillRect(cx, cy - 5, 2, 11);
+    tctx.fillStyle = "#ffffff";
+    tctx.fillRect(cx, cy, 2, 2);
+  }
+}
+
+/* =========================================================
+   MAIN LOOP
+========================================================= */
+function frame(now){
+  requestAnimationFrame(frame);
+
+  let dt = (now - lastNow) / 1000;
+  lastNow = now;
+  if(dt > 0.05) dt = 0.05;
+  if(dt < 0) dt = 0;
+
+  totalTime += dt;
+  stateTime += dt;
+
+  if(state === "arrive"){
+    if(stateTime >= ARRIVE_DURATION){
+      state = "toSky";
+      stateTime = 0;
+      flowerPanTime = 0;
+    }
+  } else if(state === "toSky"){
+    flowerPanTime += dt;
+    if(stateTime >= TO_SKY_DURATION){
+      startWriting();
+    }
+  } else if(state === "writing"){
+    updateWriting(dt);
+  } else if(state === "shift"){
+    const k = easeInOut(stateTime / SHIFT_DURATION);
+    skyCamX = lerp(shiftFromCamX, shiftToCamX, k);
+    if(stateTime >= SHIFT_DURATION){
+      skyCamX = shiftToCamX;
+      pageIndex++;
+      pageRevealed = 0;
+      pageCharTimer = 0;
+      pageComplete = false;
+      pageDwellTimer = 0;
+      const pg = pages[pageIndex];
+      if(pg){
+        lastCharPos = { x: pg.blockX, y: pg.startY + pg.fontSize };
+      }
+      butterflies.forEach(b => {
+        b.x = clamp(b.x, 30, vw - 30);
+        b.y = clamp(b.y, 30, vh - 30);
+        b.vx = (Math.random() - 0.5) * 40;
+        b.vy = (Math.random() - 0.5) * 30;
+        b.dir = Math.random() < 0.5 ? -1 : 1;
+      });
+      state = "writing";
+      stateTime = 0;
+      assignWritingHomes();
+      updateHint();
+    }
+  } else if(state === "ending"){
+    if(stateTime >= 2.2 && !finalStarted){
+      startFinal();
+    }
+  } else if(state === "final"){
+    updateFinalTyping(dt);
+  }
+
+  if(state === "intro"){
+    if(introCanvas) ctx.drawImage(introCanvas, 0, 0, vw, vh);
+    else { ctx.fillStyle = "#1b0a2a"; ctx.fillRect(0, 0, vw, vh); }
+  } else if(state === "arrive"){
+    drawArrivalScene(dt);
+  } else if(state === "toSky"){
+    drawSkyScene(dt);
+    const a = 1 - easeInOut(stateTime / TO_SKY_DURATION);
+    ctx.save();
+    ctx.globalAlpha = a;
+    drawFlowerWorldAndForeground(dt, true);
+    ctx.restore();
+  } else if(state === "writing" || state === "shift"){
+    drawSkyScene(dt);
+  } else {
+    drawEndingScene(dt);
+  }
+
+  if(state !== "intro"){
+    updateAndDrawButterflies(dt);
+    updateAndDrawParticles(dt);
+  }
+
+  tctx.clearRect(0, 0, vw, vh);
+  if(state === "writing"){
+    drawPageText();
+  } else if(state === "final" || state === "done"){
+    drawFinalText();
+  }
+}
+
+/* =========================================================
+   BOOT
+========================================================= */
+buildCloudSprites();
+buildSkyHeartSprites();
+buildSkyObjectSprites();
+resizeNow();
+updateHint();
+requestAnimationFrame(frame);
+
+})();
+</script>
+</body>
+</html>
